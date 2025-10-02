@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quiz Trái Tim</title>
+<style>
+  body{
+    margin:0; font-family:sans-serif; display:flex; justify-content:center; align-items:center;
+    height:100vh; background:#ffeef2;
+  }
+  .container{
+    background:#fff; padding:20px; border-radius:12px; 
+    box-shadow:0 6px 18px rgba(0,0,0,0.1); max-width:480px; width:100%; text-align:center;
+  }
+  h1{font-size:20px; margin-bottom:10px; color:#b71c1c}
+  .choices{display:flex; flex-direction:column; gap:10px; margin-top:12px;}
+  .choice-btn{
+    padding:10px; border:none; border-radius:8px; background:#fff; 
+    box-shadow:0 2px 6px rgba(0,0,0,0.08); cursor:pointer; font-weight:bold;
+  }
+  .choice-btn:disabled{opacity:.6; cursor:not-allowed;}
+  .msg{margin-top:10px; font-size:14px; color:#666;}
+  .heart-wrap{display:none; margin-top:20px; text-align:center;}
+
+  /* Heart animation */
+  svg.heart{
+    width:180px; height:160px;
+    animation: beat 1s infinite;
+    transform-origin:center;
+  }
+  @keyframes beat {
+    0%{ transform:scale(1);}
+    25%{ transform:scale(1.1);}
+    50%{ transform:scale(1);}
+    75%{ transform:scale(1.08);}
+    100%{ transform:scale(1);}
+  }
+  .heart-text{
+    font-size:12px;
+    font-weight:bold;
+    fill:yellow;
+    text-anchor:middle;
+    dominant-baseline:middle;
+    pointer-events:none;
+    text-shadow:0 1px 4px rgba(0,0,0,0.5);
+    animation: beat 1s infinite;
+    transform-origin:center;
+  }
+  .bow{
+    font-size:28px;
+    animation: beat 1s infinite;
+    display:inline-block;
+    margin-top:10px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz: EM CÓ IU A HONG 💖</h1>
+    <p>NÓI THẬT ĐI?</p>
+    <div class="choices" id="choices"></div>
+    <div class="msg" id="msg"></div>
+    <div class="heart-wrap" id="heartWrap">
+      <!-- SVG Heart -->
+      <svg class="heart" viewBox="-20 -20 40 40">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e53950"/>
+            <stop offset="100%" stop-color="#ff8ca8"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,-10 C-12,-20,-20,-5,0,15 C20,-5,12,-20,0,-10 Z"
+              fill="url(#grad)" stroke="#800020" stroke-width="0.5"/>
+        <!-- chữ trong tim -->
+        <text x="0" y="2" class="heart-text">IU BÉ</text>
+      </svg>
+      <!-- nơ 🎀 chỉ hiện khi đúng -->
+      <div class="bow">🎀</div>
+      <div style="margin-top:8px; font-weight:bold; color:#b71c1c;">Chính xác! ❤️</div>
+    </div>
+  </div>
+
+<script>
+const choices = ["EM CÓ Ạ","CÓ","KO","KO BAO H"];
+const correct = 0;
+const choicesEl = document.getElementById('choices');
+const msgEl = document.getElementById('msg');
+const heartWrap = document.getElementById('heartWrap');
+
+choices.forEach((c,i)=>{
+  const btn=document.createElement('button');
+  btn.className='choice-btn';
+  btn.textContent=c;
+  btn.onclick=()=>{
+    if(i===correct){
+      msgEl.textContent="VỢ A GIỎI CÁ!";
+      heartWrap.style.display='block'; // chỉ hiện khi đúng
+      document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+    }else{
+      msgEl.textContent="EM IU HƯ THẾ, CHỌN LẠI NHANH!";
+      btn.disabled=true;
+    }
+  };
+  choicesEl.appendChild(btn);
+});
+</script>
+</body>
+</html>
